@@ -1,0 +1,6 @@
+export enum RoleEnum {
+  CUSTOMER = 'CUSTOMER',
+  PUJARI = 'PUJARI',
+  CONSULTANT = 'CONSULTANT',
+  ADMIN = 'ADMIN',
+}

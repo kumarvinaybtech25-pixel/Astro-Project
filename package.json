@@ -1,0 +1,11 @@
+{
+  "name": "astroseva",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AstroSeva V1 - Premium Astro-Tech Platform",
+  "scripts": {
+    "dev": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  }
+}
