@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Star, Clock, Filter, MessageSquare, Search, ChevronRight, X, Sparkles, Calendar, Bell, CheckCircle2, Flame } from 'lucide-react';
 import { api } from '../services/api';
-import { FESTIVALS_2026, FestivalEvent } from '../components/calendar/FestivalCalendar2026';
+import { FESTIVALS_2026, type FestivalEvent } from '../components/calendar/FestivalCalendar2026';
 
 export const PoojasPage: React.FC = () => {
   const navigate = useNavigate();
