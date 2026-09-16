@@ -16,166 +16,7 @@ export interface FestivalEvent {
 }
 
 export const FESTIVALS_2026: FestivalEvent[] = [
-  {
-    id: 'krishna-janmashtami-2026',
-    name: 'Krishna Janmashtami',
-    dateStr: 'September 4, 2026',
-    dayOfWeek: 'Friday',
-    month: 'September',
-    description: 'Worship and midnight celebrations commemorating the birth of Lord Krishna. Includes sacred Panchamrit Abhishekam, Laddu Gopal Jhula Seva, and Rohini Nakshatra Sankalpam.',
-    deity: 'Lord Sri Krishna',
-    image: '/festivals/krishna_janmashtami.jpg',
-    dakshina: 2199,
-    featured: true,
-  },
-  {
-    id: 'ganesh-chaturthi-2026',
-    name: 'Ganesh Chaturthi',
-    dateStr: 'September 14, 2026',
-    dayOfWeek: 'Monday',
-    month: 'September',
-    description: 'Welcoming and Pran Pratishtha worship of Lord Ganesha with 21 Modaks, Durva grass offerings, and Ganapati Atharvashirsha chantings for removing hurdles and bringing prosperous beginnings.',
-    deity: 'Lord Ganesha',
-    image: '/festivals/ganesh_chaturthi.jpg',
-    dakshina: 1899,
-    featured: true,
-  },
-  {
-    id: 'vishwakarma-puja-2026',
-    name: 'Vishwakarma Puja',
-    dateStr: 'September 17, 2026',
-    dayOfWeek: 'Thursday',
-    month: 'September',
-    description: 'Special prayers and havan dedicated to the divine architect Lord Vishwakarma. Sanctifies industrial tools, vehicles, machines, workspaces, and instruments for productivity.',
-    deity: 'Lord Vishwakarma',
-    image: 'https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=600&q=80',
-    dakshina: 1799,
-  },
-  {
-    id: 'radha-ashtami-2026',
-    name: 'Radha Ashtami',
-    dateStr: 'September 18, 2026',
-    dayOfWeek: 'Friday',
-    month: 'September',
-    description: 'Celebrating the sacred birth anniversary of Radha Rani. Performed 15 days after Janmashtami for divine unconditional love, pure devotion, and harmony in marital relationships.',
-    deity: 'Shri Radha Rani & Krishna',
-    image: '/festivals/krishna_janmashtami.jpg',
-    dakshina: 1599,
-  },
-  {
-    id: 'sharad-navratri-2026',
-    name: 'Sharad Navratri / Durga Puja',
-    dateStr: 'October 11, 2026',
-    dayOfWeek: 'Sunday',
-    month: 'October',
-    description: 'Nine nights of intense Goddess Durga worship, Ghatasthapana, Durga Saptashati Path, and Chandi Havan for victory over internal negativities, health, and fierce spiritual protection.',
-    deity: 'Maa Durga (Navadurga)',
-    image: '/festivals/durga_puja_navratri.jpg',
-    dakshina: 3499,
-    featured: true,
-  },
-  {
-    id: 'dussehra-2026',
-    name: 'Dussehra (Vijayadashami)',
-    dateStr: 'October 20, 2026',
-    dayOfWeek: 'Tuesday',
-    month: 'October',
-    description: 'Celebrating the triumph of Lord Rama over Ravana and Maa Durga over Mahishasura. Auspicious Shami Puja and Aparajita Puja for success in court cases, careers, and ventures.',
-    deity: 'Lord Rama & Maa Durga',
-    image: 'https://images.unsplash.com/photo-1567591974584-f1832dfbf5f2?auto=format&fit=crop&w=600&q=80',
-    dakshina: 2499,
-  },
-  {
-    id: 'dhanteras-2026',
-    name: 'Dhanteras',
-    dateStr: 'November 6, 2026',
-    dayOfWeek: 'Friday',
-    month: 'November',
-    description: 'Auspicious day for invoking Lord Dhanvantari for vibrant health and Lord Kubera & Goddess Lakshmi for prosperity. Features 13 sacred diyas lighting and metal vessel sanctification.',
-    deity: 'Lord Dhanvantari & Kubera',
-    image: '/festivals/diwali_lakshmi_puja.jpg',
-    dakshina: 2199,
-  },
-  {
-    id: 'diwali-lakshmi-puja-2026',
-    name: 'Diwali / Lakshmi Puja',
-    dateStr: 'November 9, 2026',
-    dayOfWeek: 'Monday',
-    month: 'November',
-    description: 'The grand festival of lights featuring main Pradosh Kaal worship of Mahalakshmi, Maha Ganesha, and Saraswati with Ashtalakshmi Stotram and silver coin archana.',
-    deity: 'Goddess Mahalakshmi & Ganesha',
-    image: '/festivals/diwali_lakshmi_puja.jpg',
-    dakshina: 2999,
-    featured: true,
-  },
-  {
-    id: 'govardhan-puja-2026',
-    name: 'Govardhan Puja (Annakut)',
-    dateStr: 'November 10, 2026',
-    dayOfWeek: 'Tuesday',
-    month: 'November',
-    description: 'Worship of the Govardhan mountain and offering 56 Bhog (Annakut) to Lord Krishna for shelter, protection against natural disasters, and agrarian abundance.',
-    deity: 'Giriraj Govardhan & Krishna',
-    image: '/festivals/krishna_janmashtami.jpg',
-    dakshina: 1899,
-  },
-  {
-    id: 'bhai-dooj-2026',
-    name: 'Bhai Dooj / Chitragupta Puja',
-    dateStr: 'November 11, 2026',
-    dayOfWeek: 'Wednesday',
-    month: 'November',
-    description: 'Sacred ritual celebrating the celestial bond of Yamaraj and Yamuna. Includes Yama Tarpan and Chitragupta Puja for long life, protection from untimely dangers, and wisdom.',
-    deity: 'Lord Yamaraj & Chitragupta',
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80',
-    dakshina: 1499,
-  },
-  {
-    id: 'chhath-puja-2026',
-    name: 'Chhath Puja',
-    dateStr: 'November 15, 2026',
-    dayOfWeek: 'Sunday',
-    month: 'November',
-    description: 'Four-day rigorous Vedic Mahaparv dedicated to the Sun God (Surya Dev) and Chhathi Maiya. Includes Sandhya and Usha Arghya offerings for family longevity, health, and blessings for children.',
-    deity: 'Surya Dev & Chhathi Maiya',
-    image: '/festivals/chhath_puja_surya.jpg',
-    dakshina: 2799,
-    featured: true,
-  },
-  {
-    id: 'tulsi-vivah-2026',
-    name: 'Tulsi Vivah',
-    dateStr: 'November 21, 2026',
-    dayOfWeek: 'Saturday',
-    month: 'November',
-    description: 'Ceremonial holy marriage of the sacred Tulsi plant to Lord Shaligram (Vishnu). Marks the commencement of auspicious Hindu wedding muhurats and bestows Kanyadan blessings.',
-    deity: 'Tulsi Devi & Lord Shaligram',
-    image: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=600&q=80',
-    dakshina: 1999,
-  },
-  {
-    id: 'kartik-purnima-2026',
-    name: 'Kartik Purnima (Dev Deepawali)',
-    dateStr: 'November 24, 2026',
-    dayOfWeek: 'Wednesday',
-    month: 'November',
-    description: 'Dev Deepawali celebration on Varanasi ghats marking Lord Shiva’s victory over Tripurasura. Holy dip (snan) prayers and floating 365 wick deepams for ancestral liberation.',
-    deity: 'Lord Shiva (Tripurari) & Vishnu',
-    image: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=600&q=80',
-    dakshina: 2199,
-  },
-  {
-    id: 'gita-jayanti-2026',
-    name: 'Gita Jayanti',
-    dateStr: 'December 20, 2026',
-    dayOfWeek: 'Sunday',
-    month: 'December',
-    description: 'Commemorating the auspicious day Lord Krishna spoke the 700 verses of the Bhagavad Gita to Arjuna at Kurukshetra. Includes Gita Path and Ekadashi Vishnu Sahasranama.',
-    deity: 'Shri Krishna & Srimad Bhagavad Gita',
-    image: '/festivals/gita_jayanti_krishna.jpg',
-    dakshina: 1699,
-    featured: true,
-  },
+  //
 ];
 
 export const FestivalCalendar2026: React.FC = () => {
@@ -243,7 +84,7 @@ export const FestivalCalendar2026: React.FC = () => {
         </div>
 
         {/* Month Filter Pills */}
-        <div className="flex gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar touch-pan-x">
+        {/* <div className="flex gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar touch-pan-x">
           {months.map((m) => {
             const count = m === 'All' ? FESTIVALS_2026.length : FESTIVALS_2026.filter((f) => f.month === m).length;
             const isActive = activeMonth === m;
@@ -266,10 +107,10 @@ export const FestivalCalendar2026: React.FC = () => {
               </button>
             );
           })}
-        </div>
+        </div> */}
 
         {/* Festivals Grid (Floating Anti-Gravity Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
           {filtered.map((fest) => (
             <div
               key={fest.id}
