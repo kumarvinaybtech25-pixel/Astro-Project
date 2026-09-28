@@ -118,7 +118,7 @@ export const FestivalCalendar2026: React.FC = () => {
             >
               <div>
                 {/* Festival Image */}
-                <div className="relative h-48 sm:h-52 overflow-hidden bg-sand-200">
+                <div className="relative h-48 sm:h-52 overflow-hidden bg-[#FAF1E3]">
                   <img
                     src={fest.image}
                     alt={fest.name}

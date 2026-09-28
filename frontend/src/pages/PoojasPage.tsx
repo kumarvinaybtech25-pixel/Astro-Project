@@ -362,7 +362,7 @@ export const PoojasPage: React.FC = () => {
                     >
                       <div>
                         {/* Image */}
-                        <div className="relative h-48 overflow-hidden bg-sand-200">
+                        <div className="relative h-48 overflow-hidden bg-[#FAF1E3]">
                           <img
                             src={fest.image}
                             alt={fest.name}
@@ -457,7 +457,7 @@ export const PoojasPage: React.FC = () => {
                       >
                         <div>
                           {/* Image */}
-                          <div className="relative h-48 overflow-hidden bg-sand-200">
+                          <div className="relative h-48 overflow-hidden bg-[#FAF1E3]">
                             <img
                               src={pooja.images?.[0]?.url || 'https://images.unsplash.com/photo-1567591974584-f1832dfbf5f2?auto=format&fit=crop&w=600&q=80'}
                               alt={pooja.name}

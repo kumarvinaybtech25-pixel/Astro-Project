@@ -4,7 +4,7 @@
   html,
   body,
   #root {
-    background-color: #F5F0E6;
+    background-color: #F5F0E6 !important;
     color: #1D1823;
     min-height: 100vh;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;

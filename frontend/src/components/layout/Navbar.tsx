@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white hover:bg-sand-50 border border-[#DFD4BE] transition text-sm font-bold text-[#1D1823] shadow-xs"
+                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF8F3] border border-[#DFD4BE] transition text-sm font-bold text-[#1D1823] shadow-xs"
                 >
                   <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#C85A32] to-[#E5A93C] flex items-center justify-center text-white font-bold text-xs">
                     {user?.fullName ? user.fullName[0].toUpperCase() : 'U'}

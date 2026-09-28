@@ -75,7 +75,7 @@ export const BlogPage: React.FC = () => {
               className="card-floating rounded-3xl overflow-hidden flex flex-col justify-between group"
             >
               <div>
-                <div className="h-48 overflow-hidden bg-sand-200">
+                <div className="h-48 overflow-hidden bg-[#FAF1E3]">
                   <img src={art.image} alt={art.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 </div>
                 <div className="p-6 space-y-3">

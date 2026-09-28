@@ -4,7 +4,7 @@ import { ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full bg-[#ECE4D4] border-t border-[#DFD4BE] pt-16 pb-8 text-[#484152] text-sm">
+    <footer className="w-full bg-[#F5F0E6] border-t border-[#DFD4BE] pt-16 pb-8 text-[#484152] text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#DFD4BE]">
           {/* Col 1: Brand & Logo */}

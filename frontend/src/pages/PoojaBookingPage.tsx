@@ -190,7 +190,7 @@ export const PoojaBookingPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Selected Pooja Summary Card (Floating Card) */}
           <div className="lg:col-span-4 card-floating rounded-3xl p-6 space-y-4">
-            <div className="relative h-44 rounded-2xl overflow-hidden bg-sand-200">
+            <div className="relative h-44 rounded-2xl overflow-hidden bg-[#FAF1E3]">
               <img
                 src={pooja.images?.[0]?.url || 'https://images.unsplash.com/photo-1567591974584-f1832dfbf5f2?auto=format&fit=crop&w=600&q=80'}
                 alt={pooja.name}
