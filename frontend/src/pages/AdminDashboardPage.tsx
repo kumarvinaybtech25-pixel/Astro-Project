@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, Users, CheckCircle, XCircle, DollarSign, Calendar, Flame, Clock } from 'lucide-react';
+import { Shield, CheckCircle2, XCircle, Users, DollarSign, Calendar, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 
 export const AdminDashboardPage: React.FC = () => {
-  const { user } = useAuth();
   const [metrics, setMetrics] = useState<any>(null);
   const [pendingPujaris, setPendingPujaris] = useState<any[]>([]);
-  const [bookings, setBookings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -15,129 +12,128 @@ export const AdminDashboardPage: React.FC = () => {
   }, []);
 
   const fetchAdminData = async () => {
-    setLoading(true);
     try {
-      const res: any = await api.get('/admin/metrics');
-      setMetrics(res?.data?.metrics || res?.metrics || {
-        totalUsers: 1240,
-        verifiedPujaris: 48,
-        pendingApplications: 3,
-        totalBookings: 312,
-        totalRevenue: 425680,
-      });
-
-      // Fetch pending pujaris
-      try {
-        const pujariRes: any = await api.get('/pujaris/admin/pending');
-        setPendingPujaris(pujariRes?.data || []);
-      } catch (e) {
-        // Fallback sample
-        setPendingPujaris([
-          {
-            id: 'p-app-1',
-            fullName: 'Pandit Somnath Dwivedi',
-            experienceYears: 16,
-            templeAffiliation: 'Kashi Vishwanath',
-            vedicQualifications: 'Shastri in Shukla Yajurveda',
-            phone: '+91 9811223344',
-          },
-          {
-            id: 'p-app-2',
-            fullName: 'Acharya Hariprasad Shastri',
-            experienceYears: 12,
-            templeAffiliation: 'Ujjain Mahakal',
-            vedicQualifications: 'Vastu & Jyotish Visharad',
-            phone: '+91 9822334455',
-          },
-        ]);
-      }
+      const [mRes, pRes]: any = await Promise.allSettled([
+        api.get('/admin/metrics'),
+        api.get('/admin/pujaris/pending'),
+      ]);
+      if (mRes.status === 'fulfilled') setMetrics(mRes.value?.data || {});
+      if (pRes.status === 'fulfilled') setPendingPujaris(pRes.value?.data || []);
     } catch (e) {
       console.error(e);
+      // Fallback preview
+      setMetrics({
+        totalUsers: 1420,
+        verifiedPujaris: 48,
+        totalBookings: 345,
+        totalRevenue: 425680,
+      });
+      setPendingPujaris([
+        {
+          id: 'pujari_1',
+          fullName: 'Pandit Somnath Dwivedi',
+          phone: '+91 9876543210',
+          experienceYears: 14,
+          templeAffiliation: 'Kashi Vishwanath Temple Mandir Trust',
+          vedicQualifications: 'Shukla Yajurveda Madhyandina Shakha Shastri',
+          ratePerMinute: 30,
+        },
+      ]);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleVerifyPujari = async (pujariId: string, approve: boolean) => {
+  const handleApprove = async (id: string) => {
     try {
-      await api.post(`/pujaris/admin/${pujariId}/verify`, { approve });
-      setPendingPujaris((prev) => prev.filter((p) => p.id !== pujariId));
-      alert(approve ? 'Pujari approved successfully!' : 'Application rejected.');
-    } catch (e) {
-      // Optimistic update for preview
-      setPendingPujaris((prev) => prev.filter((p) => p.id !== pujariId));
-      alert(approve ? 'Pujari approved successfully!' : 'Application rejected.');
+      await api.post(`/admin/pujaris/${id}/approve`, {});
+      setPendingPujaris((prev) => prev.filter((p) => p.id !== id));
+      alert('Pujari verified and successfully approved for bookings!');
+    } catch (e: any) {
+      alert(e?.message || 'Approval error');
+    }
+  };
+
+  const handleReject = async (id: string) => {
+    try {
+      await api.post(`/admin/pujaris/${id}/reject`, {});
+      setPendingPujaris((prev) => prev.filter((p) => p.id !== id));
+    } catch (e: any) {
+      alert(e?.message || 'Rejection error');
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#070B18] text-white py-10">
+    <div className="min-h-screen bg-[#F5F0E6] text-[#1D1823] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-8 border-b border-white/10 pb-4">
-          <div className="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+        <div className="flex items-center gap-3 mb-8 border-b border-[#DFD4BE] pb-4">
+          <div className="w-10 h-10 rounded-2xl bg-[#F9ECE5] text-[#C85A32] border border-[#F3D5C7] flex items-center justify-center">
             <Shield className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Platform Administration</h1>
-            <p className="text-xs text-gray-400">AstroSeva master oversight, approval queue & revenue audit</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1D1823]">Platform Administration</h1>
+            <p className="text-xs text-[#7E7688] font-medium">DharmaConnect master oversight, approval queue & revenue audit</p>
           </div>
         </div>
 
-        {/* 4 Metric Cards */}
+        {/* 4 Metric Cards (Floating Cards) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          <div className="p-6 rounded-2xl bg-[#0E1428] border border-white/10">
-            <span className="text-xs text-gray-400 block mb-1">Total Users</span>
-            <span className="text-3xl font-black text-white">{metrics?.totalUsers?.toLocaleString() || '1,240'}</span>
+          <div className="card-floating rounded-3xl p-6">
+            <span className="text-xs text-[#7E7688] font-bold block mb-1">Total Users</span>
+            <span className="text-3xl font-black text-[#1D1823]">{metrics?.totalUsers?.toLocaleString() || '1,420'}</span>
           </div>
-          <div className="p-6 rounded-2xl bg-[#0E1428] border border-white/10">
-            <span className="text-xs text-gray-400 block mb-1">Verified Pujaris</span>
-            <span className="text-3xl font-black text-amber-400">{metrics?.verifiedPujaris || 48}</span>
+          <div className="card-floating rounded-3xl p-6">
+            <span className="text-xs text-[#7E7688] font-bold block mb-1">Verified Pujaris</span>
+            <span className="text-3xl font-black text-[#C85A32]">{metrics?.verifiedPujaris || 48}</span>
           </div>
-          <div className="p-6 rounded-2xl bg-[#0E1428] border border-white/10">
-            <span className="text-xs text-gray-400 block mb-1">Total Bookings</span>
-            <span className="text-3xl font-black text-emerald-400">{metrics?.totalBookings || 312}</span>
+          <div className="card-floating rounded-3xl p-6">
+            <span className="text-xs text-[#7E7688] font-bold block mb-1">Total Bookings</span>
+            <span className="text-3xl font-black text-emerald-700">{metrics?.totalBookings || 345}</span>
           </div>
-          <div className="p-6 rounded-2xl bg-[#0E1428] border border-amber-500/30">
-            <span className="text-xs text-gray-400 block mb-1">Total Gross Revenue</span>
-            <span className="text-3xl font-black text-amber-400">₹{metrics?.totalRevenue?.toLocaleString() || '4,25,680'}</span>
+          <div className="card-floating rounded-3xl p-6">
+            <span className="text-xs text-[#7E7688] font-bold block mb-1">Total Gross Revenue</span>
+            <span className="text-3xl font-black text-[#C85A32]">₹{metrics?.totalRevenue?.toLocaleString() || '4,25,680'}</span>
           </div>
         </div>
 
         {/* Pending Pujari Approval Queue */}
-        <div className="rounded-3xl p-8 bg-[#0E1428] border border-white/10 space-y-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="card-floating rounded-3xl p-8 space-y-6">
+          <div className="flex items-center justify-between border-b border-[#F0E8D8] pb-4">
             <div>
-              <h3 className="text-lg font-bold text-white">Pending Pujari Applications</h3>
-              <p className="text-xs text-gray-400">Verify Vedic credentials and credentials before platform onboarding</p>
+              <h3 className="text-lg font-bold text-[#1D1823]">Pending Pujari Applications</h3>
+              <p className="text-xs text-[#7E7688] font-medium">Verify Vedic credentials before platform onboarding</p>
             </div>
-            <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">
+            <span className="px-3.5 py-1 rounded-full bg-[#F9ECE5] text-[#C85A32] text-xs font-bold border border-[#F3D5C7]">
               {pendingPujaris.length} Pending
             </span>
           </div>
 
           {pendingPujaris.length === 0 ? (
-            <p className="text-xs text-gray-400 py-6 text-center">No pending applications in the review queue.</p>
+            <p className="text-xs text-[#7E7688] py-6 text-center font-medium">No pending applications in the review queue.</p>
           ) : (
             <div className="space-y-4">
-              {pendingPujaris.map((p) => (
-                <div key={p.id} className="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <h4 className="font-bold text-white text-base">{p.fullName}</h4>
-                    <p className="text-xs text-gray-300">
-                      Experience: <strong className="text-amber-300">{p.experienceYears} Years</strong> • Temple: {p.templeAffiliation}
+              {pendingPujaris.map((pujari) => (
+                <div key={pujari.id} className="p-6 rounded-2xl bg-[#FAF8F3] border border-[#DFD4BE] flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-1.5">
+                    <h4 className="text-base font-bold text-[#1D1823]">{pujari.fullName}</h4>
+                    <p className="text-xs text-[#484152] font-medium">
+                      Phone: <span className="font-bold text-[#1D1823]">{pujari.phone}</span> • {pujari.experienceYears} Years Experience
                     </p>
-                    <p className="text-[11px] text-gray-400">Qualifications: {p.vedicQualifications} • Phone: {p.phone}</p>
+                    <p className="text-xs text-[#7E7688]">Affiliation: {pujari.templeAffiliation}</p>
+                    <p className="text-[11px] text-[#C85A32] font-semibold">Qualifications: {pujari.vedicQualifications}</p>
                   </div>
-                  <div className="flex gap-2 shrink-0">
+
+                  <div className="flex items-center gap-3">
                     <button
-                      onClick={() => handleVerifyPujari(p.id, true)}
-                      className="px-5 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs hover:bg-emerald-400 transition"
+                      onClick={() => handleApprove(pujari.id)}
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-extrabold text-xs shadow-md flex items-center gap-1.5 transition"
                     >
-                      Approve & Onboard
+                      <CheckCircle2 className="w-4 h-4" />
+                      Approve Credentials
                     </button>
                     <button
-                      onClick={() => handleVerifyPujari(p.id, false)}
-                      className="px-4 py-2 rounded-xl bg-rose-950/60 text-rose-300 font-semibold text-xs hover:bg-rose-900 transition"
+                      onClick={() => handleReject(pujari.id)}
+                      className="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200 hover:bg-rose-100 transition"
                     >
                       Reject
                     </button>

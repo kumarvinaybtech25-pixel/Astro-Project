@@ -257,7 +257,7 @@ export const PoojasPage: React.FC = () => {
 
           {/* Mobile Filter Modal */}
           {mobileFilterOpen && (
-            <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1D1823]/40 backdrop-blur-sm">
               <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white border border-[#DFD4BE] p-6 space-y-5 max-h-[85vh] overflow-y-auto">
                 <div className="flex items-center justify-between border-b border-[#F0E8D8] pb-3">
                   <span className="font-bold text-sm text-[#1D1823] flex items-center gap-2">
@@ -517,7 +517,7 @@ export const PoojasPage: React.FC = () => {
 
       {/* Devotee Sankalpam Reminder Modal */}
       {selectedFestivalForReminder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1823]/40 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-3xl bg-white border border-[#DFD4BE] p-6 sm:p-8 space-y-5 shadow-2xl animate-in fade-in duration-200">
             <div className="flex justify-between items-start border-b border-[#F0E8D8] pb-4">
               <div>

@@ -198,7 +198,7 @@ export const FestivalCalendar2026: React.FC = () => {
 
       {/* Devotee Sankalpam Reminder Modal */}
       {selectedFestival && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1823]/40 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-3xl bg-white border border-[#DFD4BE] p-6 sm:p-8 space-y-5 shadow-2xl animate-in fade-in duration-200">
             <div className="flex justify-between items-start border-b border-[#F0E8D8] pb-4">
               <div>

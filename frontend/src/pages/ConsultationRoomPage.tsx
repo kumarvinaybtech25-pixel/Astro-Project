@@ -56,26 +56,26 @@ export const ConsultationRoomPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#060914] text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F5F0E6] text-[#1D1823] flex flex-col justify-between">
       {/* Top Session Bar */}
-      <header className="p-4 bg-[#0B0F22] border-b border-white/10 flex items-center justify-between">
+      <header className="p-4 bg-white border-b border-[#DFD4BE] flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black font-bold text-xs">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#C85A32] to-[#E5A93C] flex items-center justify-center text-white font-bold text-xs shadow-xs">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="font-bold text-sm text-white flex items-center gap-2">
+            <h3 className="font-bold text-sm text-[#1D1823] flex items-center gap-2">
               {session?.expert?.fullName || 'Dr. Arvind Sharma'}
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">
                 ● Connected
               </span>
             </h3>
-            <p className="text-[11px] text-gray-400">{session?.topic || 'Spiritual Consultation'}</p>
+            <p className="text-[11px] text-[#7E7688] font-medium">{session?.topic || 'Spiritual Consultation'}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/20">
-          <Shield className="w-3.5 h-3.5 text-amber-400" />
+        <div className="flex items-center gap-3 text-xs text-[#9A3A17] bg-[#FAF1E3] px-3.5 py-1.5 rounded-xl border border-[#DFD4BE] font-bold">
+          <Shield className="w-3.5 h-3.5 text-[#C85A32]" />
           <span>Private Encrypted Video Session</span>
         </div>
       </header>
@@ -85,34 +85,34 @@ export const ConsultationRoomPage: React.FC = () => {
         {/* Video Feeds Grid */}
         <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
           {/* Expert Video Feed */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#10162E] border border-amber-500/30 flex items-center justify-center shadow-2xl">
+          <div className="relative rounded-3xl overflow-hidden bg-white border border-[#DFD4BE] flex items-center justify-center shadow-floating">
             <img
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
               alt="Expert Video"
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-4 left-4 px-3 py-1 rounded-xl bg-black/60 backdrop-blur-md text-xs font-semibold text-white">
+            <div className="absolute bottom-4 left-4 px-3 py-1 rounded-xl bg-[#1D1823]/70 backdrop-blur-md text-xs font-semibold text-white">
               {session?.expert?.fullName || 'Dr. Arvind Sharma'} (Acharya)
             </div>
           </div>
 
           {/* Devotee / User Video Feed */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#121933] border border-white/10 flex items-center justify-center shadow-2xl">
+          <div className="relative rounded-3xl overflow-hidden bg-white border border-[#DFD4BE] flex items-center justify-center shadow-floating">
             {cameraOn ? (
-              <div className="w-full h-full bg-gradient-to-br from-[#1C2548] to-[#0A0D1B] flex flex-col items-center justify-center text-center p-6">
-                <div className="w-20 h-20 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl font-bold mb-3">
+              <div className="w-full h-full bg-gradient-to-br from-[#FAF1E3] to-[#F5EAD4] flex flex-col items-center justify-center text-center p-6">
+                <div className="w-20 h-20 rounded-full bg-[#F9ECE5] border border-[#F3D5C7] flex items-center justify-center text-[#C85A32] text-2xl font-bold mb-3 shadow-xs">
                   <User className="w-10 h-10" />
                 </div>
-                <h4 className="font-bold text-white text-base">You (Devotee)</h4>
-                <p className="text-xs text-emerald-400 mt-1">Live Camera Feed Active</p>
+                <h4 className="font-bold text-[#1D1823] text-base">You (Devotee)</h4>
+                <p className="text-xs text-emerald-700 font-bold mt-1">Live Camera Feed Active</p>
               </div>
             ) : (
-              <div className="text-gray-500 text-xs flex flex-col items-center gap-2">
-                <VideoOff className="w-8 h-8" />
+              <div className="text-[#7E7688] text-xs flex flex-col items-center gap-2">
+                <VideoOff className="w-8 h-8 text-[#C85A32]" />
                 Camera is Muted
               </div>
             )}
-            <div className="absolute bottom-4 left-4 px-3 py-1 rounded-xl bg-black/60 backdrop-blur-md text-xs font-semibold text-white">
+            <div className="absolute bottom-4 left-4 px-3 py-1 rounded-xl bg-[#1D1823]/70 backdrop-blur-md text-xs font-semibold text-white">
               You
             </div>
           </div>
@@ -120,20 +120,20 @@ export const ConsultationRoomPage: React.FC = () => {
 
         {/* Side Chat Drawer */}
         {chatOpen && (
-          <div className="w-80 rounded-3xl bg-[#0E1428] border border-white/10 flex flex-col overflow-hidden shadow-2xl">
-            <div className="p-3.5 bg-white/5 border-b border-white/10 flex items-center justify-between">
-              <span className="font-bold text-xs text-white">Session Chat</span>
-              <button onClick={() => setChatOpen(false)} className="text-gray-400 hover:text-white text-xs">
+          <div className="w-80 rounded-3xl bg-white border border-[#DFD4BE] flex flex-col overflow-hidden shadow-floating">
+            <div className="p-3.5 bg-[#FAF8F3] border-b border-[#DFD4BE] flex items-center justify-between">
+              <span className="font-bold text-xs text-[#1D1823]">Session Chat</span>
+              <button onClick={() => setChatOpen(false)} className="text-[#7E7688] hover:text-[#1D1823] text-xs font-bold">
                 ✕
               </button>
             </div>
-            <div className="flex-1 p-3 overflow-y-auto space-y-3 text-xs">
+            <div className="flex-1 p-3 overflow-y-auto space-y-3 text-xs bg-[#FAF7F2]">
               {messages.map((m, i) => (
                 <div key={i} className={`space-y-1 ${m.sender === 'You' ? 'text-right' : 'text-left'}`}>
-                  <span className="text-[10px] text-gray-400">{m.sender} • {m.time}</span>
+                  <span className="text-[10px] text-[#7E7688]">{m.sender} • {m.time}</span>
                   <div
                     className={`p-2.5 rounded-xl ${
-                      m.sender === 'You' ? 'bg-amber-400 text-black font-medium' : 'bg-white/5 text-gray-200 border border-white/10'
+                      m.sender === 'You' ? 'bg-[#C85A32] text-white font-medium shadow-xs' : 'bg-white text-[#1D1823] border border-[#DFD4BE] shadow-xs'
                     }`}
                   >
                     {m.text}
@@ -141,15 +141,15 @@ export const ConsultationRoomPage: React.FC = () => {
                 </div>
               ))}
             </div>
-            <form onSubmit={handleSendChat} className="p-2.5 border-t border-white/10 flex gap-2">
+            <form onSubmit={handleSendChat} className="p-2.5 border-t border-[#DFD4BE] flex gap-2 bg-white">
               <input
                 type="text"
                 placeholder="Type message..."
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400"
+                className="flex-1 px-3 py-1.5 rounded-lg bg-[#FAF8F3] border border-[#DFD4BE] text-xs text-[#1D1823] focus:outline-none focus:border-[#C85A32]"
               />
-              <button type="submit" className="p-2 rounded-lg bg-amber-400 text-black hover:bg-amber-500">
+              <button type="submit" className="p-2 rounded-lg bg-[#C85A32] text-white hover:bg-[#B64A22] shadow-xs">
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
@@ -158,29 +158,29 @@ export const ConsultationRoomPage: React.FC = () => {
       </main>
 
       {/* Bottom Controls Toolbar */}
-      <footer className="p-4 bg-[#0B0F22] border-t border-white/10 flex items-center justify-center gap-4">
+      <footer className="p-4 bg-white border-t border-[#DFD4BE] flex items-center justify-center gap-4 shadow-sm">
         <button
           onClick={() => setMicOn(!micOn)}
           className={`p-3.5 rounded-full transition ${
-            micOn ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-lg shadow-rose-500/30'
+            micOn ? 'bg-[#FAF8F3] border border-[#DFD4BE] text-[#1D1823] hover:bg-[#F5F0E6]' : 'bg-rose-500 text-white shadow-md'
           }`}
         >
-          {micOn ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}
+          {micOn ? <Mic className="w-5 h-5 text-[#C85A32]" /> : <MicOff className="w-5 h-5" />}
         </button>
 
         <button
           onClick={() => setCameraOn(!cameraOn)}
           className={`p-3.5 rounded-full transition ${
-            cameraOn ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-rose-500 text-white shadow-lg shadow-rose-500/30'
+            cameraOn ? 'bg-[#FAF8F3] border border-[#DFD4BE] text-[#1D1823] hover:bg-[#F5F0E6]' : 'bg-rose-500 text-white shadow-md'
           }`}
         >
-          {cameraOn ? <Video className="w-5 h-5" /> : <VideoOff className="w-5 h-5" />}
+          {cameraOn ? <Video className="w-5 h-5 text-[#C85A32]" /> : <VideoOff className="w-5 h-5" />}
         </button>
 
         <button
           onClick={() => setChatOpen(!chatOpen)}
           className={`p-3.5 rounded-full transition ${
-            chatOpen ? 'bg-amber-400 text-black font-bold' : 'bg-white/10 text-white hover:bg-white/20'
+            chatOpen ? 'bg-[#C85A32] text-white font-bold' : 'bg-[#FAF8F3] border border-[#DFD4BE] text-[#1D1823] hover:bg-[#F5F0E6]'
           }`}
         >
           <MessageSquare className="w-5 h-5" />
@@ -188,7 +188,7 @@ export const ConsultationRoomPage: React.FC = () => {
 
         <button
           onClick={handleEndCall}
-          className="p-3.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/40 transition hover:scale-110 ml-4"
+          className="p-3.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-md transition hover:scale-105 ml-4"
         >
           <PhoneOff className="w-5 h-5" />
         </button>

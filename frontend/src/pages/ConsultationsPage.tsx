@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Star, ShieldCheck, PhoneCall, Video, MessageCircle, Clock, Search, Filter } from 'lucide-react';
+import { Star, ShieldCheck, PhoneCall, Video, MessageCircle, Clock, Search, Filter, Sparkles, CheckCircle2 } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { AuthModal } from '../components/auth/AuthModal';
@@ -85,24 +85,32 @@ export const ConsultationsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070B18] text-white py-8">
+    <div className="min-h-screen bg-[#F5F0E6] text-[#1D1823] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Title */}
         <div className="mb-6">
-          <h1 className="text-3xl font-extrabold text-white">Live Consultations</h1>
-          <p className="text-xs text-gray-400 mt-1">Connect with verified Vedic experts for immediate audio and video guidance</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFD4BE] text-[#C85A32] text-xs font-bold mb-2 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5" />
+            Verified Acharyas & Astrologers
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1D1823] tracking-tight">
+            Live Consultations
+          </h1>
+          <p className="text-xs sm:text-sm text-[#484152] mt-1 font-medium">
+            Connect with verified Vedic experts for immediate audio and video guidance
+          </p>
         </div>
 
-        {/* Category Pills (Matching UI Screen 4) */}
-        <div className="flex gap-3 overflow-x-auto pb-4 mb-6 no-scrollbar">
+        {/* Category Pills (Warm Sand Theme) */}
+        <div className="flex gap-2.5 overflow-x-auto pb-4 mb-6 no-scrollbar touch-pan-x">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition whitespace-nowrap ${
+              className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${
                 selectedCategory === cat
-                  ? 'bg-amber-400 text-black shadow-lg shadow-amber-500/20'
-                  : 'bg-[#12182D] text-gray-300 border border-white/10 hover:border-amber-400/40'
+                  ? 'bg-gradient-to-r from-[#C85A32] to-[#B64A22] text-white shadow-md shadow-terracotta-500/20 scale-105'
+                  : 'bg-white text-[#484152] border border-[#DFD4BE] hover:border-[#C85A32] hover:text-[#C85A32] shadow-xs'
               }`}
             >
               {cat}
@@ -110,25 +118,25 @@ export const ConsultationsPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Reassurance Bar (Matching UI Screen 4) */}
-        <div className="py-3 px-6 rounded-2xl bg-white/[0.02] border border-white/10 mb-8 flex flex-wrap items-center justify-around gap-4 text-xs text-gray-300">
+        {/* Reassurance Bar (Floating Card) */}
+        <div className="py-3 px-6 rounded-2xl bg-white border border-[#DFD4BE] shadow-xs mb-8 flex flex-wrap items-center justify-around gap-4 text-xs font-semibold text-[#484152]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>100% Secure Video & Voice Calls</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
+            <span className="w-2 h-2 rounded-full bg-[#E5A93C]" />
             <span>Verified Masters from Kashi & Haridwar</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-purple-400" />
+            <span className="w-2 h-2 rounded-full bg-[#C85A32]" />
             <span>Private & Confidential End-to-End</span>
           </div>
         </div>
 
-        {/* Experts List */}
+        {/* Experts List (Floating Anti-Gravity Cards) */}
         {loading ? (
-          <div className="py-20 text-center text-amber-400 animate-pulse">
+          <div className="py-20 text-center text-[#C85A32] font-bold animate-pulse">
             Connecting with celestial experts...
           </div>
         ) : (
@@ -136,7 +144,7 @@ export const ConsultationsPage: React.FC = () => {
             {experts.map((exp) => (
               <div
                 key={exp.id}
-                className="rounded-3xl p-6 bg-[#0E1428] border border-amber-500/20 hover:border-amber-400/50 shadow-xl transition-all duration-300 flex flex-col md:flex-row items-center justify-between gap-6"
+                className="card-floating rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-6"
               >
                 {/* Left: Avatar & Info */}
                 <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
@@ -144,42 +152,42 @@ export const ConsultationsPage: React.FC = () => {
                     <img
                       src={exp.avatarUrl}
                       alt={exp.fullName}
-                      className="w-24 h-24 rounded-2xl object-cover border-2 border-amber-400/50 shadow-lg shadow-black"
+                      className="w-24 h-24 rounded-2xl object-cover border-2 border-[#DFD4BE] shadow-md"
                     />
-                    <span className="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-black font-extrabold text-[9px] border border-black flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-black" /> LIVE
+                    <span className="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-white font-extrabold text-[9px] border border-white flex items-center gap-1 shadow-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> LIVE
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                      <Link to={`/experts/${exp.id}`} className="text-xl font-bold text-white hover:text-amber-300 transition">
+                      <Link to={`/experts/${exp.id}`} className="text-xl font-bold text-[#1D1823] hover:text-[#C85A32] transition">
                         {exp.fullName}
                       </Link>
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 text-[10px] font-bold border border-amber-500/20">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F9ECE5] text-[#C85A32] text-[10px] font-bold border border-[#F3D5C7]">
                         {exp.specialization}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-gray-300">
-                      <span className="flex items-center text-amber-400 font-bold">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 mr-1" />
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-[#484152]">
+                      <span className="flex items-center text-[#D48B28] font-bold">
+                        <Star className="w-3.5 h-3.5 fill-[#D48B28] mr-1" />
                         {exp.rating}
                       </span>
                       <span>•</span>
-                      <span>{exp.experienceYears}+ Years Exp</span>
+                      <span className="font-medium">{exp.experienceYears}+ Years Exp</span>
                       <span>•</span>
-                      <span>{exp.consultationsCount}+ consultations</span>
+                      <span className="font-medium">{exp.consultationsCount}+ consultations</span>
                     </div>
 
-                    <p className="text-xs text-gray-400 max-w-xl line-clamp-2">
+                    <p className="text-xs text-[#484152] max-w-xl line-clamp-2 font-medium">
                       {exp.about}
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[11px] text-gray-400">
-                      <span className="text-gray-500">Languages:</span>
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[11px] text-[#7E7688]">
+                      <span>Languages:</span>
                       {exp.languages?.map((lang: string) => (
-                        <span key={lang} className="px-2 py-0.5 rounded bg-white/5 text-gray-300">
+                        <span key={lang} className="px-2 py-0.5 rounded-md bg-[#FAF8F3] border border-[#DFD4BE] text-[#1D1823] font-semibold text-[10px]">
                           {lang}
                         </span>
                       ))}
@@ -190,21 +198,21 @@ export const ConsultationsPage: React.FC = () => {
                 {/* Right: Rate & Action Buttons */}
                 <div className="flex flex-col items-center sm:items-end gap-3 shrink-0">
                   <div className="text-center sm:text-right">
-                    <span className="text-2xl font-black text-amber-400">₹{exp.ratePerMinute}</span>
-                    <span className="text-xs text-gray-400"> / min</span>
+                    <span className="text-2xl font-black text-[#C85A32]">₹{exp.ratePerMinute}</span>
+                    <span className="text-xs text-[#7E7688] font-semibold"> / min</span>
                   </div>
 
                   <div className="flex gap-2">
                     <button
                       onClick={() => setSelectedExpert(exp)}
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-black font-extrabold text-xs shadow-md shadow-amber-500/20 transition hover:scale-105 flex items-center gap-1.5"
+                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#C85A32] to-[#B64A22] hover:from-[#B64A22] hover:to-[#9A3A17] text-white font-extrabold text-xs shadow-md shadow-terracotta-500/20 transition hover:scale-105 flex items-center gap-1.5"
                     >
                       <PhoneCall className="w-3.5 h-3.5" />
                       Consult Now
                     </button>
                     <Link
                       to={`/experts/${exp.id}`}
-                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium text-xs border border-white/10 transition"
+                      className="px-4 py-2.5 rounded-xl bg-[#FAF8F3] hover:bg-[#F5F0E6] text-[#1D1823] font-bold text-xs border border-[#DFD4BE] transition shadow-xs"
                     >
                       View Profile
                     </Link>
@@ -218,16 +226,16 @@ export const ConsultationsPage: React.FC = () => {
 
       {/* Instant Consultation Booking Modal */}
       {selectedExpert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl bg-[#0E1428] border border-amber-500/30 p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1823]/40 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl bg-white border border-[#DFD4BE] p-6 sm:p-8 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#F0E8D8] pb-4">
               <div>
-                <h3 className="text-base font-bold text-white">Consult with {selectedExpert.fullName}</h3>
-                <span className="text-xs text-amber-400">{selectedExpert.specialization} • ₹{selectedExpert.ratePerMinute}/min</span>
+                <h3 className="text-base font-bold text-[#1D1823]">Consult with {selectedExpert.fullName}</h3>
+                <span className="text-xs text-[#C85A32] font-semibold">{selectedExpert.specialization} • ₹{selectedExpert.ratePerMinute}/min</span>
               </div>
               <button
                 onClick={() => setSelectedExpert(null)}
-                className="text-gray-400 hover:text-white"
+                className="text-[#7E7688] hover:text-[#1D1823] p-1 font-bold text-lg"
               >
                 ✕
               </button>
@@ -235,7 +243,7 @@ export const ConsultationsPage: React.FC = () => {
 
             {/* Select Duration */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-2">Select Duration</label>
+              <label className="block text-xs font-bold text-[#1D1823] mb-2">Select Duration</label>
               <div className="grid grid-cols-3 gap-2">
                 {[15, 30, 60].map((mins) => (
                   <button
@@ -244,8 +252,8 @@ export const ConsultationsPage: React.FC = () => {
                     onClick={() => setDurationMinutes(mins)}
                     className={`py-2.5 rounded-xl text-xs font-bold transition flex flex-col items-center ${
                       durationMinutes === mins
-                        ? 'bg-amber-400 text-black shadow'
-                        : 'bg-white/5 text-gray-300 border border-white/10'
+                        ? 'bg-[#C85A32] text-white shadow'
+                        : 'bg-[#FAF8F3] text-[#484152] border border-[#DFD4BE]'
                     }`}
                   >
                     <span>{mins} Mins</span>
@@ -256,20 +264,20 @@ export const ConsultationsPage: React.FC = () => {
             </div>
 
             {/* Total Fee & Guarantee */}
-            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5 text-xs">
-              <div className="flex justify-between">
-                <span className="text-gray-400">Total Consultation Fee</span>
-                <span className="font-extrabold text-amber-400 text-base">
+            <div className="p-3.5 rounded-2xl bg-[#FAF8F3] border border-[#DFD4BE] space-y-1.5 text-xs">
+              <div className="flex justify-between font-bold">
+                <span className="text-[#484152]">Total Consultation Fee</span>
+                <span className="text-xl font-black text-[#C85A32]">
                   ₹{selectedExpert.ratePerMinute * durationMinutes}
                 </span>
               </div>
-              <p className="text-[11px] text-gray-400">Includes private encrypted video room and recording notes.</p>
+              <p className="text-[11px] text-[#7E7688] font-medium">Includes private encrypted video room and astrologer notes.</p>
             </div>
 
             <button
               onClick={handleStartConsultation}
               disabled={isBooking}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-black font-extrabold text-sm shadow-lg shadow-amber-500/20 disabled:opacity-50 transition"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#C85A32] to-[#B64A22] hover:from-[#B64A22] hover:to-[#9A3A17] text-white font-extrabold text-sm shadow-md shadow-terracotta-500/20 disabled:opacity-50 transition"
             >
               {isBooking ? 'Generating Private Room...' : `Pay ₹${selectedExpert.ratePerMinute * durationMinutes} & Join Room`}
             </button>
