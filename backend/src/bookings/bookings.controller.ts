@@ -37,6 +37,18 @@ export class BookingsController {
     });
   }
 
+  @Post(':id/dispatch-status')
+  async updateDispatchStatus(
+    @Param('id') bookingId: string,
+    @Body() body: { status: any; pujariName?: string },
+  ) {
+    return this.bookingsService.updateDispatchStatus(
+      bookingId,
+      body.status,
+      body.pujariName,
+    );
+  }
+
   @Get('my')
   async getMyBookings(@CurrentUser('id') userId: string) {
     return this.bookingsService.findMyBookings(userId);

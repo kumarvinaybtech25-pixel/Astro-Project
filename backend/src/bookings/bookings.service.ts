@@ -126,6 +126,31 @@ export class BookingsService {
     };
   }
 
+  async updateDispatchStatus(
+    bookingId: string,
+    status: BookingStatus,
+    pujariName?: string,
+  ) {
+    const booking = await this.bookingRepository.findOne({
+      where: { id: bookingId },
+    });
+    if (!booking) {
+      throw new NotFoundException('Booking not found');
+    }
+
+    booking.status = status;
+    if (pujariName) {
+      booking.pujariName = pujariName;
+    }
+    await this.bookingRepository.save(booking);
+
+    this.logger.log(`Booking ${bookingId} dispatch status transitioned to ${status}`);
+    return {
+      success: true,
+      booking: await this.findById(bookingId),
+    };
+  }
+
   async findMyBookings(userId: string): Promise<Booking[]> {
     return this.bookingRepository.find({
       where: { userId },
